@@ -23,7 +23,7 @@ stderr_logfile_maxbytes=30MB
 environment=DB_USER="<user>",DB_PASSWORD="<password>"
 
 [program:autohome_lt]
-command=lt -p 8111 -s autohome -h "http://serverless.social/"
+command=kill $(ps aux | grep 'lt' | grep -v grep | awk '{print $2}'); lt -p 8111 -s autohome -h "http://serverless.social/"
 autostart=true
 startsecs=5
 startretries=5
