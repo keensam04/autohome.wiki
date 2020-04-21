@@ -1,23 +1,65 @@
-## Deployment Steps
+# Setup *(One time only)*
+- install [supervisor](http://supervisord.org/installing.html)
+- configure supervisor to start at boot
+```
+systemctl enable supervisor
+```
+- add the below lines to the `supervisord.conf` file; default file location is (`/etc/supervisor/supervisord.conf`):
+```
+[program:autohome]
+command=java -Dspring.datasource.password=${DB_PASSWORD} -Dspring.datasource.username=${DB_USER} -jar /opt/git/repo/autohome/target/autohome.jar
+autostart=true
+startsecs=10
+startretries=5
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=root
+redirect_stderr=true
+stdout_logfile=/logs/autohome/supervisor.log
+stdout_logfile_maxbytes=30MB
+stderr_logfile=/logs/autohome/supervisor.log
+stderr_logfile_maxbytes=30MB
+environment=DB_USER="<user>",DB_PASSWORD="<password>"
 
-- Copy jar into server using command:
-```
-sudo scp /home/misdaque/IdeaProjects/autohome/target/autohome.jar aman@192.168.1.250:/opt/autohome
-```
+[program:autohome_lt]
+command=lt -p 8111 -s autohome -h "http://serverless.social/"
+autostart=true
+startsecs=5
+startretries=5
+autorestart=true
+stopasgroup=true
+killasgroup=true                                                         
+user=root                               
+redirect_stderr=true                     
+stdout_logfile=/logs/autohome/supervisor.log                                                      
+stdout_logfile_maxbytes=30MB                                                   
+stderr_logfile=/logs/autohome/supervisor.log                                                      
+stderr_logfile_maxbytes=30MB
 
-- Check whether service already running using command:
+[group:autohome]
+programs=autohome,autohome_lt
 ```
-ps -ef | grep java
+- start supervisor service
 ```
-- If Running then kill the process first using command:
+systemctl start supervisor
 ```
- kill -9 <PID>
+# Deployment Steps
+- cd to autohome repo
+- checkout master
+- pull latest changes from master
+- do a clean install
+- restart the autohome service
 ```
-- Start the process by using command:
+sudo cd /opt/git/repo/autohome
+sudo git reset --hard
+sudo git checkout master
+sudo git pull
+sudo mvn clean install
+sudo supervisorctl restart autohome
 ```
-nohup java -jar autohome.jar &
+# Debug deployment
+Check deployment logs in the `/logs/autohome/supervisor.log`
 ```
-- to check deployment log use command:
-```
-tail -100f nohup.out
+tail -20f /logs/autohome/supervisor.log
 ```
