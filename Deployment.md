@@ -59,7 +59,11 @@ sudo mvn clean install
 sudo supervisorctl restart autohome
 ```
 # Debug deployment
-Check deployment logs in the `/logs/autohome/supervisor.log`
+- check deployment logs in the `/logs/autohome/supervisor.log`
 ```
 tail -20f /logs/autohome/supervisor.log
+```
+- check access via public url by opening the <a href="http://autohome.serverless.social/ping" target="_blank">link</a>
+```
+http://autohome.serverless.social/ping
 ```
