@@ -63,7 +63,7 @@ sudo supervisorctl restart autohome
 ```
 tail -20f /logs/autohome/supervisor.log
 ```
-- check access via public url by opening the <a href="http://autohome.serverless.social/ping" target="_blank">link</a>
+- check access via public url by opening the [link](http://autohome.serverless.social/ping)
 ```
 http://autohome.serverless.social/ping
 ```
