@@ -23,7 +23,7 @@ stderr_logfile_maxbytes=30MB
 environment=DB_USER="<user>",DB_PASSWORD="<password>"
 
 [program:autohome_lt]
-command=kill $(ps aux | grep 'lt' | grep -v grep | awk '{print $2}'); lt -p 8111 -s autohome -h "http://serverless.social/"
+command=/bin/bash /opt/git/repo/autohome/deploy/localtunnel.sh
 autostart=true
 startsecs=5
 startretries=5
@@ -66,4 +66,9 @@ tail -20f /logs/autohome/supervisor.log
 - check access via public url by opening the [link](http://autohome.serverless.social/ping)
 ```
 http://autohome.serverless.social/ping
+```
+- if any changes need to be done in the `/etc/supervisor/supervisord.conf` file, the changes will be affected only after running the below commands:
+```
+supervisorctl reread
+supervisorctl update
 ```
