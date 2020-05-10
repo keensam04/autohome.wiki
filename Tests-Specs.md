@@ -1,4 +1,4 @@
-### Test specs for add device method
+### Test specs for DeviceService.addDevice()
 | Given | When | Then |
 |----|---|---|
 | Room 1 does not exist in system | A new device is added to room 1 | This should result in validation error with proper message  |
