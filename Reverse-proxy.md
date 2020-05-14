@@ -1,6 +1,6 @@
 We use nginx from reverse proxy
 
-### Setup instructions [here](https://www.keycdn.com/support/nginx-reverse-proxy)
+# Setup instructions [here](https://www.keycdn.com/support/nginx-reverse-proxy)
 - Install nginx
 ```
 apt-get install nginx
@@ -22,7 +22,7 @@ ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/rev
 service nginx configtest
 service nginx restart
 ```
-### Content of the `/etc/nginx/sites-available/reverse-proxy.conf` file
+# Content of the `/etc/nginx/sites-available/reverse-proxy.conf` file
 ```
 server {
     listen 80;
@@ -38,7 +38,7 @@ server {
     }
 }
 ```
-### Reload nginx when conf is changes
+# Reload nginx when conf is changes
 ```
 nginx -s reload
 ```
