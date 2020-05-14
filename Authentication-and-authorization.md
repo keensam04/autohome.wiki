@@ -1,6 +1,6 @@
 Authentication and authorization is done through [keycloak](https://www.keycloak.org/)
 
-### Setup
+# Setup
 - Download the zip file from [here](https://www.keycloak.org//archive/downloads-10.0.0.html)
 - Extract the zip file to `/opt` folder
 ```
