@@ -1,4 +1,4 @@
-We use nginx from reverse proxy
+We use [nginx](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/?_ga=2.41083242.970505180.1589437964-1494879771.1589280495) for reverse proxy
 
 # Setup instructions [here](https://www.keycdn.com/support/nginx-reverse-proxy)
 - Install nginx
