@@ -9,7 +9,7 @@ apt-get install nginx
 ```
 unlink /etc/nginx/sites-enabled/default
 ```
-- create file `/etc/nginx/sites-available/reverse-proxy.conf` that contains the reverse proxy information; see [content to put in file](https://github.com/keensam04/autohome/wiki/_new#content-of-the-etcnginxsites-availablereverse-proxyconf-file)
+- create file `/etc/nginx/sites-available/reverse-proxy.conf` that contains the reverse proxy information; see [content to put in file](https://github.com/keensam04/autohome/wiki/Reverse-proxy#content-of-the-etcnginxsites-availablereverse-proxyconf-file)
 ```
 touch `/etc/nginx/sites-available/reverse-proxy.conf`
 ```
