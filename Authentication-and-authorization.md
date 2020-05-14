@@ -11,14 +11,20 @@ sudo unzip ~/Downloads/keycloak-10.0.0.zip
 ```
 /opt/keycloak-10.0.0/bin/add-user-keycloak.sh -r master -u <username> -p <password>
 ```
-- Create mysql database
+- Create mysql database with utf8 character set
+```
+mysql -h <host> -u <user> -p
+CREATE DATABASE `keycloak` /*!40100 DEFAULT CHARACTER SET utf8 */;
+```
 - Replace the standalone config file with the [modified version](https://github.com/keensam04/autohome/blob/master/auth/keycloak_standalone.xml). Changes included are
   - mysql integration
   - port change of admin panel from default `8080` to `8110`
   - enable remote access to admin panel
-
-Supervisor program is used to manage the server
-Following sections needs to be added to the `/etc/supervisor/supervisord.conf` file
+- Start the keycloak server manually for first time to set up db tables
+```
+/opt/keycloak-10.0.0/bin/standalone.sh
+```
+- Setup supervisor to manage keycloak by adding the foolowing section to `/etc/supervisor/supervisord.conf` file
 ```
 [program:keycloak]
 command=/bin/bash /opt/keycloak-10.0.0/bin/standalone.sh
@@ -35,7 +41,7 @@ stdout_logfile_maxbytes=30MB
 stderr_logfile=/logs/keycloak/supervisor.log
 stderr_logfile_maxbytes=30MB
 ```
-Supervisor can then be updated to read the new config
+- Update supervisor to read the new config
 ```
 supervisorctl reread
 supervisorctl update
