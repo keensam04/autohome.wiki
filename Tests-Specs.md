@@ -19,4 +19,6 @@
 |----|---|---|
 | Room 'hall' doesn't exists | Room 'hall' is added  | Addition of room should be successful |
 | Room 'hall' exists | Room 'hall' is added | Addition of room should be unsuccessful |
-| Room   |  |  |
+
+
+### Test Specs for RoomService.
