@@ -12,3 +12,11 @@
 | Given | When | Then |
 |---|---|---|
 | Room 1 exists and a device with name "bulb" with Id 1 exists |  |  |
+
+
+### Test specs for RoomService.addRoom()
+| Given | When | Then |
+|----|---|---|
+| Room 'hall' doesn't exists | Room 'hall' is added  | Addition of room should be successful |
+| Room 'hall' exists | Room 'hall' is added | Addition of room should be unsuccessful |
+| Room   |  |  |
