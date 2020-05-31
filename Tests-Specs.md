@@ -28,3 +28,10 @@
 | --- | --- | --- |
 | Room 'hall' with id 1 is present | Room 'hall' with id 1 is retrieved | Room 'hall' with id 1 should be returned |
 | Room 'hall' with id 1 is present| Room 'bedroom' with id 2 is retrieved | No room should be returned |
+
+
+###Test Specs for RoomService.updateRoom()
+| Given | When | Then |
+| --- | --- | --- |
+| When Room is present with id 1 | Room with id 1 is updated | Updation is successful |
+| When Room is present with id 1 | Room with id 2 is tried updating | Updation has failed |
