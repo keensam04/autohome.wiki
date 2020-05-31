@@ -21,4 +21,6 @@
 | Room 'hall' exists | Room 'hall' is added | Addition of room should be unsuccessful |
 
 
-### Test Specs for RoomService.
+### Test Specs for RoomService.getRoom()
+| Given | When | Then |
+| --- | --- | --- |
