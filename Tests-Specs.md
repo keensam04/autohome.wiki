@@ -35,3 +35,4 @@
 | --- | --- | --- |
 | When Room is present with id 1 | Room with id 1 is updated | Updation is successful |
 | When Room is present with id 1 | Room with id 2 is tried updating | Updation has failed |
+| When Room with id and name is present | Room with a name i.e. already present in DB is added | Updation has failed |
