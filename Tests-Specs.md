@@ -19,9 +19,8 @@
 |----|---|---|
 | Room 'hall' doesn't exists | Room 'hall' is added  | Addition of room should be successful |
 | Room 'hall' exists | Room 'hall' is added | Addition of room should be unsuccessful |
-| Any room exists | No Room is added | Addition of no room should be unsuccessful |
-| Any room exists | Room with no room name is added | Addition of room should be unsuccessful |
-
+| Any room exists | **null** Room is added | Addition of no room should be unsuccessful |
+| Any room exists | Room with **empty("")** room name is added | Addition of room should be unsuccessful |
 
 ### Test Specs for RoomService.getRoom()
 | Given | When | Then |
