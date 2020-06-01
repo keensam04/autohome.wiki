@@ -32,6 +32,5 @@
 ###Test Specs for RoomService.updateRoom()
 | Given | When | Then |
 | --- | --- | --- |
-| When Room is present with id 1 | Room with id 1 is updated | Updation is successful |
-| When Room is present with id 1 | Room with id 2 is tried updating | Updation has failed |
-| When Room with id and name is present | Room with a name i.e. already present in DB is added | Updation has failed |
+| When Room with id 1 and name *hall* is present and no room with name *kitchen* is present | Room name is changed to *kitchen* | Updation is successful |
+| When Room with id 1 and name *hall* is present and room with id 2 and name *kitchen* is present | Room with id 1 is renamed to *kitchen* | Updation has failed |
