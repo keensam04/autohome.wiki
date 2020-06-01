@@ -29,7 +29,7 @@
 | Room 'hall' with id 1 is present| Room 'bedroom' with id 2 is retrieved | No room should be returned |
 
 
-###Test Specs for RoomService.updateRoom()
+### Test Specs for RoomService.updateRoom()
 | Given | When | Then |
 | --- | --- | --- |
 | When Room with id 1 and name *hall* is present and no room with name *kitchen* is present | Room name is changed to *kitchen* | Updation is successful |
