@@ -35,3 +35,10 @@
 | When Room with id 1 and name *hall* is present and no room with name *kitchen* is present | Room name is changed to *kitchen* | Updation is successful |
 | When Room with id 1 and name *hall* is present and room with id 2 and name *kitchen* is present | Room with id 1 is renamed to *kitchen* | Updation has failed |
 | When Room with id 1 and name *hall* is present and room with id 2 and name *kitchen* is present | Room with id 1 is renamed to *kitchen* | Updation has failed |
+
+
+### Test Specs for RoomService.deleteRoom()
+| Given | When | Then |
+| --- | --- | --- |
+| When Room with id 1 and name *hall* is present | Room with id 1 is deleted | Deletion is Successful |
+| When Room with id 3 and name *hall* is absent | Room with id 3 is deleted | Deletion is unsuccessful |
