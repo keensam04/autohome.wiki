@@ -7,3 +7,8 @@ mysql -h 192.168.1.250 -u <userName> -p
 ```
 lt -p 8111 -s autohome -h "http://serverless.social/"
 ```
+
+### React and Spring in a single jar file
+```
+https://medium.com/@mukundmadhav/build-and-deploy-react-app-with-spring-boot-and-mysql-6f888eb0c600
+```
